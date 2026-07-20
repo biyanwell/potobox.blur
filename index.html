@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foto Kita Blur - Photobox Studio</title>
+  
+  <!-- MediaPipe & Canvas Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <!-- Panggil File CSS Eksternal -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h2>📸 Studio Foto Kita Blur</h2>
+    <p>Angkat 2 jari ✌️ untuk mengambil foto otomatis!</p>
+  </header>
+
+  <div class="container">
+    <div class="controls-panel">
+      <div class="camera-wrapper">
+        <video id="webcam" autoplay playsinline></video>
+        <div class="status-badge" id="statusBadge">Mencari gesture ✌️...</div>
+      </div>
+
+      <button class="action-btn music-btn" id="musicToggle">🎵 Mainkan Lagu (Berganti - Nadhif)</button>
+      
+      <!-- Pilihan Motif Bingkai -->
+      <div class="section-title">Motif & Pattern Bingkai</div>
+      <div class="btn-group" id="patternGroup">
+        <button class="btn-opt active" onclick="setPattern('none', this)">Polos</button>
+        <button class="btn-opt" onclick="setPattern('checkerboard', this)">🏁 Checker</button>
+        <button class="btn-opt" onclick="setPattern('dots', this)">⚪ Polkadot</button>
+        <button class="btn-opt" onclick="setPattern('stripes', this)">💈 Stripes</button>
+        <button class="btn-opt" onclick="setPattern('gradient', this)">🌈 Soft Sunset</button>
+      </div>
+
+      <div class="section-title">Warna Dasar Bingkai</div>
+      <div class="color-picker-group">
+        <div class="color-dot active" style="background: #ffffff;" onclick="setFrameColor('#ffffff', this)"></div>
+        <div class="color-dot" style="background: #fce4ec;" onclick="setFrameColor('#fce4ec', this)"></div>
+        <div class="color-dot" style="background: #e8f5e9;" onclick="setFrameColor('#e8f5e9', this)"></div>
+        <div class="color-dot" style="background: #e3f2fd;" onclick="setFrameColor('#e3f2fd', this)"></div>
+        <div class="color-dot" style="background: #222222;" onclick="setFrameColor('#222222', this)"></div>
+      </div>
+
+      <div class="section-title">Layout Frame</div>
+      <div class="btn-group" id="layoutGroup">
+        <button class="btn-opt active" onclick="setLayout('strip', this)">Strip Vertikal</button>
+        <button class="btn-opt" onclick="setLayout('grid', this)">Grid 2x2</button>
+      </div>
+
+      <div class="section-title">Tulisan Caption</div>
+      <input type="text" id="captionInput" value="Foto Kita ✨" style="width:100%; padding: 14px; border-radius: 12px; border:1px solid #ccc; font-size: 15px;" oninput="updateCaption()">
+
+      <button class="action-btn" style="background:#27ae60; color: white;" onclick="downloadPhoto()">💾 Download Gambar Photobox</button>
+    </div>
+
+    <div class="preview-panel">
+      <div class="photostrip-container layout-strip" id="photostrip">
+        <div class="photo-slot" id="slotCont0"><span class="placeholder-text" id="text0">Pose 1</span></div>
+        <div class="photo-slot" id="slotCont1"><span class="placeholder-text" id="text1">Pose 2</span></div>
+        <div class="photo-slot" id="slotCont2"><span class="placeholder-text" id="text2">Pose 3</span></div>
+        <div class="photo-slot" id="slotCont3"><span class="placeholder-text" id="text3">Pose 4</span></div>
+        <div class="strip-footer" id="captionText">Foto Kita ✨</div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="hiddenCanvas" style="display:none;"></canvas>
+
+  <audio id="bgMusic" loop src="foto kita.mp3"></audio>
+
+  <!-- Panggil File JS Eksternal -->
+  <script src="script.js"></script>
+</body>
+</html>
